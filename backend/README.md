@@ -1,6 +1,26 @@
 # H5 Game Factory 后端
 
+[返回工作台](../README.md) · [初始化数据库](#在新环境初始化) · [运行 Worker](#worker-与检查点) · [生产流程](#生产步骤与决策) · [迁移与测试](#迁移与测试)
+
 项目使用 FastAPI、Pydantic Settings、PostgreSQL、SQLAlchemy 2.1、Psycopg 3 和 Alembic。依赖版本由 [uv.lock](uv.lock) 固定。业务数据在 PostgreSQL 中，游戏源码、素材、测试证据和 ZIP 只保存文件引用。LangGraph 的检查点由工作流模块单独初始化。
+
+## 系统结构
+
+工作台通过 API 创建任务，Worker 从 PostgreSQL 领取可执行步骤。关掉浏览器后，Worker 仍能继续运行。重新打开工作台时，页面根据事件序号补读进度。
+
+~~~mermaid
+flowchart TB
+    UI["React 工作台"] <-->|指令与进度事件| API["FastAPI"]
+    API <-->|任务与预算| DB[(PostgreSQL)]
+    DB <-->|领取步骤与保存检查点| W["Worker · LangGraph"]
+    W --> H["Harness · 执行生产步骤"]
+    H --> AI["模型服务"]
+    H --> B["esbuild 与 Chromium"]
+    H -->|写入产物| F["源码、素材、报告和 ZIP"]
+    API -.->|预览与下载| F
+~~~
+
+API 通过 SSE 把进度推送给工作台。业务表记录状态、预算和文件引用，`h5_workflow` 单独保存检查点。需要恢复工作时，请同时保留数据库和 `H5_DATA_ROOT` 指向的目录。详见 [Worker 调度](app/workflow/worker.py)、[检查点](app/workflow/checkpoints.py) 和 [Harness 执行上下文](app/harness/context.py)。
 
 ## 启动后端
 
@@ -120,15 +140,15 @@ uv run --locked pytest -q -W error tests/test_acceptance_batch.py
 
 ## 在本机检查
 
-从包含设计文档的项目根目录执行以下命令。
+从仓库根目录执行以下命令。
 
 ```powershell
-Set-Location -LiteralPath 'H5-Game-Factory/backend'
+Set-Location -LiteralPath 'backend'
 uv run --locked python -m app.db status
 uv run --locked alembic check
 ```
 
-`status` 会显示当前数据库、迁移版本、缺少的业务表、验收视图和创意记录数。当前版本为 `0004`，共 20 张业务表、1 个验收视图和 1 张 Alembic 版本表。首次导入项目清单后有 717 条来源、715 条创意。
+`status` 会显示当前数据库、迁移版本、缺少的业务表、验收视图和创意记录数。当前版本为 `0004`，共 20 张业务表、1 个验收视图和 1 张 Alembic 版本表。验收环境首次导入项目清单后有 717 条来源、715 条创意。新数据库可以从零条创意开始。
 
 本机连接使用 `127.0.0.1:5432`，数据库和角色均为 `h5_game_factory`。登录配置保存在本地 `.env`。请勿提交、截图或打包该文件。后端不会读取根目录的管理员密码文件。
 
@@ -150,11 +170,11 @@ REVOKE ALL ON DATABASE h5_game_factory FROM PUBLIC;
 ```powershell
 uv sync --locked
 uv run --locked alembic upgrade head
-uv run --locked python -m app.db import-ideas
+uv run --locked python -m app.workflow setup
 uv run --locked python -m app.db status
 ```
 
-默认清单位于 [source/ideas/创意玩法清单.csv](../../source/ideas/创意玩法清单.csv)。若只复制了后端代码，可以使用 `uv run --locked python -m app.db import-ideas "D:\data\ideas.csv"` 指定文件。
+启动后可以在「创意库 → 手动录入」添加玩法。已有 CSV 或 JSON 文件时，也可在 `backend` 目录执行 `uv run --locked python -m app.db import-ideas "D:\data\ideas.csv"`，请换成实际的文件路径。省略路径时会读取相对于 `backend` 的 `../../source/ideas/创意玩法清单.csv`，这份本机清单未随仓库发布。
 
 ## 导入规则
 
@@ -196,9 +216,28 @@ engine.dispose()
 
 ## 生产步骤与决策
 
+下图按[实际阶段转换规则](app/workflow/transitions.py)展示从立项到交付的主流程。策划、素材制作、开发和试玩会在原型与精修阶段分别执行。
+
+~~~mermaid
+flowchart TD
+    A["AI 选题"] -->|立项| P["制定方案并冻结用例"]
+    P --> S["制作或复用素材"] --> D["开发并构建预览"] --> T{"试玩测试"}
+    T -->|修复代码| D
+    T -->|修复素材| S
+    T -->|原型通过| J{"原型评审"}
+    J -->|调整或进入精修| P
+    J -->|暂存| H["保留可玩版本"]
+    T -->|精修通过| Z["正式打包"]
+    Z --> V{"解压验收"}
+    V -->|修复打包| Z
+    V -->|通过| R["成品库 · 可下载 ZIP"]
+~~~
+
+选题未立项时会跳过该创意。解压验收还可以退回修复代码或素材。遇到需要人工核实的结果，任务进入待复核状态。采用分阶段确认模式时，Worker 会在选定的节点等待确认，恢复后继续下一步。
+
 独立 Worker 通过 [生产节点表](app/production/__init__.py) 选择执行器，执行前按阶段过滤队列。选题使用创意原文、本任务历次要求、锁定项、设备、可用引擎和批次预算进行结构化评估。模型异常不会写入跳过结论。质量分供同批候选排序，历史调用次数不作为热度。没有可比的热度数据时，完全同分用任务编号稳定排序。
 
-原型评审必须引用刚通过的实测报告编号。报告中的 frames 数组按顺序给出截图文件名、说明和摘要，文件相对于 games/<游戏编号>/evidence/<报告编号>/。评审重新核对预览清单、冻结方案、已封存的实测结果与截图内容，缺失或变化时待复核。模型可以建议精修、调整或暂存。是否允许入库始终由正式包验收决定。
+原型评审必须引用刚通过的实测报告编号。报告中的 frames 数组按顺序给出截图文件名、说明和摘要，文件相对于 `games/<游戏编号>/evidence/<报告编号>/`。评审重新核对预览清单、冻结方案、已封存的实测结果与截图内容，缺失或变化时待复核。模型可以建议精修、调整或暂存。是否允许入库始终由正式包验收决定。
 
 ## 可执行方案
 
@@ -221,6 +260,10 @@ engine.dispose()
 在「系统设置 → Image 图片生成」配置独立图片服务，初始值可通过 `H5_IMAGE_*` 提供。需要兼容 POST /images/generations、单图固定价格、1024×1024 和 data[0].b64_json 回执。单价和许可按服务协议填写，计价单位必须与批次一致。服务地址要求 HTTPS 或本机，不能返回需要二次下载的远端链接。未配置时可用模型设计的程序绘图或导入文件。外部回执不明时停止并保留预留费用。
 
 ## 三维运行与证据复查
+
+![黑洞吞噬 v5 的解压验收，右侧按视口列出首帧时间、操作帧间隔和 WebGL 2 深度绘制次数](../docs/images/workspace/3d-report.png)
+
+在「实测」里先核对版本和报告类型，再看视口读数。图中 390×844 视口首帧为 380 ms，操作帧间隔 P95 为 33.3 ms。这里的数值来自该版解压验收，另一次[独立复跑](../验收记录.md#交付包独立复跑)的读数单独记录。
 
 以下检查读取项目库中已经交付的《黑洞吞噬》，无需发起新的模型请求。在独立测试 schema 和 data/qa 目录中重建历史源码，核对迟到执行、切换预览与回退的隔离效果。审计对截图和轨迹的损坏注入仅在临时副本上执行。H5_AUDIT_ZIP 会通过本机成品库实际打开和下载，对应的试玩事件会留痕。
 
@@ -291,6 +334,8 @@ uv run --locked ruff format --check app migrations tests
 数据库夹具使用真实 PostgreSQL，每个用例创建随机命名的独立 schema，连接搜索路径只含该 schema。用例结束后删除该测试 schema。可用环境变量 `H5_TEST_DATABASE_URL` 指定另一个测试库，默认使用本机项目库中的独立 schema。测试账号需要在指定数据库内创建 schema 的权限。普通回归无需模型密钥。显式启用的真实交付审计会读取已有项目库与数据目录。
 
 ### 只读复核本次交付
+
+> 以下复核和重放命令需要本机验收存档。仅有仓库文件时，可以直接[核对四个游戏包](../交付/README.md#核对原件)或查看[实测截图](../验收记录.md#整体验收)。
 
 在 `backend` 目录执行以下命令。第一条只用 Python 标准库，检查已归档的交付包、库中原件、包内文件摘要、封存报告、用例截图、独立站点复测和回归证据。第二条还需要工作台在线，使用本机 GET 请求对照成品下载、任务事件、断线续传、单次执行和报告。两条命令都不启动 Worker、不调用模型、不登记试玩。任务在复核期间新增事件时，请在操作结束后重试。
 
