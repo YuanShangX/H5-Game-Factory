@@ -1,0 +1,49 @@
+.blueprint {
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  padding-bottom: 24px;
+}
+.blueprint textarea {
+  width: 100%;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.blueprint ol {
+  list-style: decimal;
+  padding-left: 18px;
+}
+.blueprint li {
+  margin-bottom: 4px;
+}
+.blueprint details {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.blueprint summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.blueprint details p {
+  margin: 6px 0;
+  color: #4d546b;
+}
+.blueprint code {
+  display: block;
+  background: #f3f4fa;
+  border-radius: 5px;
+  padding: 3px 6px;
+  margin: 3px 0;
+}
+.blueprint .row {
+  margin: 8px 0;
+}
+.revision-tip {
+  color: #665434;
+  background: #fff8e2;
+  padding: 8px;
+  border-radius: 7px;
+}

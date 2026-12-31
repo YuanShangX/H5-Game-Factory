@@ -1,0 +1,162 @@
+.step-progress {
+  margin: 13px 0 0;
+  border: 1px solid #e5e1f8;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.step-progress summary,
+.step-progress .run-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+}
+.step-progress summary {
+  color: var(--purple);
+  background: #f6f4ff;
+  list-style: none;
+}
+.step-progress summary::-webkit-details-marker {
+  display: none;
+}
+.step-progress summary:focus-visible {
+  outline-offset: -3px;
+}
+.step-progress[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.step-progress div,
+.step-progress .run-label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.step-progress small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.step-progress summary span,
+.step-progress .run-status {
+  font-size: 12px;
+  font-weight: 550;
+}
+.step-progress li {
+  border-top: 1px solid var(--line);
+}
+.step-progress .run-link {
+  width: 100%;
+  text-align: left;
+}
+.step-progress .run-link:hover,
+.step-progress .run-link:focus-visible {
+  background: #f8f7fe;
+  outline-offset: -3px;
+}
+.run-link svg {
+  color: var(--muted);
+}
+.step-progress .run-status {
+  color: #126d58;
+}
+.step-progress
+  li
+  span:is(
+    [data-state="error"],
+    [data-state="review"],
+    [data-state^="repair_"]
+  ) {
+  color: #9e460c;
+}
+.step-progress
+  li
+  span:is(
+    [data-state="obsolete"],
+    [data-state="expired"],
+    [data-state="interrupted"]
+  ) {
+  color: var(--muted);
+}
+.step-progress p {
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dialog.step-inspection {
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  padding: clamp(16px, 4vw, 26px);
+}
+.step-inspection h2 {
+  padding: 0 22px;
+}
+@media (min-width: 640px) {
+  .step-inspection h2 {
+    padding-left: 0;
+  }
+}
+.step-inspection .text-panel h3 {
+  margin-top: 0;
+}
+.run-output {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.run-output > summary {
+  color: var(--purple);
+  font-weight: 550;
+}
+.run-output > p {
+  margin: 8px 0;
+}
+.run-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.run-options label {
+  color: var(--muted);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 5px;
+}
+.step-inspection .timeline {
+  padding-bottom: 0;
+}
+.event-fields {
+  border-radius: 10px;
+  background: #f7f8fc;
+  padding: 10px 12px;
+  margin: 8px 0 16px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.event-fields dl > div {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.event-fields dt {
+  color: var(--muted);
+}
+.event-fields dd {
+  overflow-wrap: anywhere;
+}
+.event-fields .inline-link {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.event-fields pre {
+  padding: 0;
+  background: transparent;
+}

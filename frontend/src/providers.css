@@ -1,0 +1,297 @@
+.runtime-form {
+  --status-good: #167655;
+  --status-bg: #eaf8f1;
+}
+.runtime-form > fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.runtime-form .runtime-head {
+  position: sticky;
+  top: 10px;
+  z-index: 8;
+  box-shadow: 0 4px 14px #28225809;
+}
+.runtime-grid :is(input, button, textarea, select, summary, [role="option"]) {
+  scroll-margin-top: 160px;
+}
+.runtime-head > div > p {
+  margin-top: 4px;
+}
+.settings-note,
+.provider-feedback,
+.runtime-fields .check-line,
+.provider-actions,
+.model-choices,
+.secret-label,
+.model-heading,
+.provider-extra summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.settings-note {
+  padding-inline: 6px;
+  align-items: flex-start;
+  color: var(--purple);
+}
+.settings-note svg {
+  margin-top: 2px;
+}
+.save-state,
+.provider-state {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f1f2f7;
+  color: #5a627a;
+}
+.save-state.pending {
+  background: #fff4db;
+  color: #905e14;
+}
+.provider-state.good,
+.provider-feedback.successful,
+.runtime-fields .provider-feedback.successful {
+  color: var(--status-good);
+  background: var(--status-bg);
+}
+.provider-feedback {
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: #f5f5fd;
+}
+.runtime-form .provider-panel {
+  overflow: visible;
+}
+.provider-panel .runtime-fields {
+  gap: 14px 15px;
+  padding-block: 18px;
+}
+.runtime-fields input:not([type="checkbox"]),
+.runtime-fields select {
+  width: 100%;
+}
+.provider-bar,
+.model-field,
+.key-field {
+  display: grid;
+  gap: 6px;
+  grid-column: 1/-1;
+}
+.provider-actions select {
+  flex: 1;
+  text-overflow: ellipsis;
+}
+.provider-actions button[data-size="icon"] {
+  color: #737b90;
+  width: 32px;
+}
+.provider-actions button[data-size="icon"]:hover {
+  background-color: #fff2f1;
+  color: #b43836;
+}
+.secret-label,
+.model-heading,
+.provider-extra summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.secret-label .inline-link {
+  font-size: 12px;
+  color: var(--muted);
+}
+.secret-label .inline-link:hover {
+  color: var(--purple);
+}
+.key-box,
+.model-input {
+  position: relative;
+  flex: 1;
+}
+.key-box svg,
+.model-drop {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.key-box svg {
+  left: 12px;
+  pointer-events: none;
+}
+.runtime-form .key-box input[type="password"] {
+  padding-left: 35px;
+}
+.runtime-form .key-box input[type="password"]:not(:placeholder-shown) {
+  letter-spacing: 2px;
+}
+.model-heading {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-bottom: -6px;
+}
+.model-heading strong {
+  font-size: 14px;
+}
+.model-heading button[data-size="sm"] {
+  color: var(--purple);
+}
+.model-drop {
+  right: 1px;
+  width: 33px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.model-choices .model-input input:has(+ button) {
+  padding-right: 30px;
+}
+.model-popup {
+  position: absolute;
+  background: #fff;
+  top: calc(100% + 5px);
+  width: 100%;
+  z-index: 5;
+  box-shadow: 0 7px 23px #21234a20;
+  border: 1px solid #dbddeb;
+  border-radius: 10px;
+  padding: 4px;
+  max-height: min(235px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.model-popup [role="option"],
+.model-popup small {
+  display: block;
+  font-size: 13px;
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+.model-popup [role="option"] {
+  cursor: pointer;
+}
+.model-popup [role="option"]:hover,
+.model-popup .highlighted {
+  color: var(--purple);
+  background: #f2f0ff;
+}
+.model-popup [aria-selected="true"] {
+  color: var(--purple);
+  font-weight: 600;
+}
+.runtime-fields .check-line {
+  align-items: flex-start;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.runtime-fields .check-line input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 3px 0 0;
+}
+.runtime-fields .key-warning,
+.runtime-fields .key-confirm {
+  color: #805511;
+  background: #fff7e4;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.provider-extra {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.provider-extra summary {
+  color: #555c75;
+  list-style: none;
+}
+.provider-extra summary::-webkit-details-marker {
+  display: none;
+}
+.provider-extra[open] summary svg {
+  transform: rotate(180deg);
+}
+.provider-extra[open] > :not(summary) {
+  margin-top: 12px;
+}
+.runtime-fields .price-owner {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--purple);
+}
+.probe-dialog {
+  overflow-wrap: anywhere;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.probe-summary {
+  display: grid;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #f6f6fb;
+}
+@media (min-width: 825px) and (max-width: 900px),
+  (min-width: 1070px) and (max-width: 1140px) {
+  .runtime-form .runtime-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .runtime-form .runtime-fields {
+    padding: 18px;
+  }
+}
+@media (max-width: 730px) {
+  .runtime-form .runtime-head {
+    top: 4px;
+    gap: 9px;
+  }
+  .provider-panel .runtime-fields {
+    padding: 15px;
+  }
+  .settings-note {
+    padding: 0;
+  }
+}
+@media (max-width: 440px) {
+  .runtime-form .runtime-head {
+    padding: 11px 13px;
+  }
+  .runtime-grid :is(input, button, textarea, select, summary, [role="option"]) {
+    scroll-margin-top: 225px;
+  }
+  .model-choices,
+  .provider-actions {
+    gap: 6px;
+  }
+  .model-choices button[data-slot],
+  .provider-actions button[data-slot] {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .provider-actions button[data-size="icon"] {
+    width: 25px;
+    padding: 2px;
+  }
+  .model-input input[type] {
+    padding-inline: 8px;
+  }
+  .runtime-head > .row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .save-state {
+    font-size: 11px;
+  }
+}
+@media (max-height: 480px) {
+  .runtime-form .runtime-head {
+    position: static;
+  }
+  .runtime-grid :is(input, button, textarea, select, summary, [role="option"]) {
+    scroll-margin-top: 8px;
+  }
+}

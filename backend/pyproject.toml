@@ -1,0 +1,42 @@
+[project]
+name = "h5-game-factory-backend"
+version = "0.1.0"
+description = "PostgreSQL persistence for H5 Game Factory 2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.1,<2.2",
+    "alembic>=1.16,<2",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1.1,<2",
+    "fastapi>=0.168.5,<1",
+    "pydantic-settings>=2.16.4,<3",
+    "uvicorn>=0.35,<1",
+    "httpx2>=2.13,<3",
+    "langchain-openai>=1,<2",
+    "langgraph>=1,<2",
+    "langgraph-checkpoint-postgres>=3,<4",
+    "playwright>=1.55,<2",
+    "pillow>=12,<14",
+    "psycopg-pool>=3.3,<4",
+    "pywin32>=311; sys_platform == 'win32'",
+    "cryptography>=46; sys_platform != 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::sqlalchemy.exc.SAWarning", "error::sqlalchemy.exc.SADeprecationWarning"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]

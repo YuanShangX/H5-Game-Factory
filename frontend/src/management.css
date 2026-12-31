@@ -1,0 +1,345 @@
+.runtime-form,
+.batch-content,
+.receipt-list,
+.runtime-grid,
+.runtime-fields,
+.batch-numbers {
+  display: grid;
+  gap: 18px;
+}
+.runtime-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.runtime-head,
+.batch-title,
+.managed-line,
+.receipt-row,
+.worker-strip,
+.worker-strip a,
+.capacity,
+.runtime-form h2,
+.batch-counts {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.runtime-head {
+  padding: 19px 24px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.runtime-head > p {
+  flex-basis: 100%;
+}
+.runtime-head > div > p,
+.runtime-fields p,
+.task-reason,
+.adjustments,
+.worker-strip,
+.notice {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.runtime-form h2 svg {
+  width: 19px;
+  color: var(--purple);
+}
+.runtime-fields {
+  padding: 19px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.runtime-fields label,
+.bill-dialog label:not(.row) {
+  display: grid;
+  gap: 6px;
+  color: #464e66;
+  font-size: 13px;
+}
+.runtime-fields p,
+.runtime-fields .wide {
+  grid-column: 1/-1;
+}
+.bill-dialog input[type="number"],
+.bill-dialog input[type="text"],
+.bill-dialog select {
+  width: 100%;
+  margin: 0;
+}
+.bill-dialog label.row {
+  align-items: flex-start;
+  font-size: 13px;
+}
+.bill-dialog input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 3px 0 0;
+}
+.receipt-id {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.receipt-id small {
+  font-size: 12px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.bill-dialog .receipt-id {
+  background: #f6f7fb;
+  border-radius: 10px;
+  padding: 12px;
+}
+.task-switch {
+  width: 260px;
+  max-width: 100%;
+  background: #e9ebf4;
+}
+.capacity {
+  font-size: 13px;
+  color: #17815f;
+  gap: 6px;
+}
+.capacity.offline {
+  color: #9e6609;
+}
+.batch-counts {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.batch-list .batch-counts .status {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.batch-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.batch-progress progress {
+  flex: 1;
+  appearance: none;
+  height: 6px;
+  width: 84px;
+}
+.batch-progress progress::-webkit-progress-bar {
+  background: #eceef8;
+  border-radius: 5px;
+}
+.batch-progress progress::-webkit-progress-value {
+  background: var(--purple);
+  border-radius: 5px;
+}
+.batch-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr) minmax(0, 1fr) minmax(110px, 0.6fr)
+    18px;
+  gap: 20px;
+  align-items: center;
+  padding: 21px 24px;
+}
+.batch-row + .batch-row,
+.managed-task + .managed-task,
+.receipt-row,
+.receipt-list,
+.adjustments {
+  border-top: 1px solid var(--line);
+}
+.batch-row:hover,
+.managed-task:hover {
+  background: #fbfbff;
+}
+.batch-title .tile {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.batch-title:hover strong,
+.receipt-id a:hover,
+.worker-strip a:hover {
+  color: var(--purple);
+}
+.batch-cost,
+.batch-numbers > div {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.batch-cost {
+  text-align: right;
+  font-size: 14px;
+}
+.batch-cost .receipt-due {
+  color: #925410;
+}
+.notice.receipt-notice {
+  margin: 0;
+  padding: 12px 16px;
+  gap: 10px;
+  background: #fff8e9;
+  border: 1px solid #f3dfb4;
+  border-radius: 12px;
+}
+.receipt-notice > svg,
+.receipt-notice .inline-link {
+  flex-shrink: 0;
+}
+.batch-content {
+  padding: 18px 24px;
+}
+.batch-numbers {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.batch-numbers b {
+  font-size: clamp(16px, 1.5vw, 23px);
+  font-weight: 650;
+  line-height: 1.35;
+}
+.batch-numbers b.negative {
+  color: #ba393f;
+}
+.worker-strip {
+  flex-wrap: wrap;
+}
+.worker-strip a {
+  gap: 5px;
+}
+.receipt-list {
+  padding-top: 15px;
+  font-size: 14px;
+  gap: 12px;
+}
+.receipt-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  gap: 12px;
+}
+.adjustments {
+  padding-top: 12px;
+}
+.adjustments p {
+  padding-top: 6px;
+}
+.managed-task {
+  padding: 16px 23px;
+}
+.managed-line {
+  gap: 16px;
+}
+.managed-line > .batch-title {
+  flex: 1;
+}
+.managed-line .actions {
+  gap: 7px;
+  justify-content: flex-end;
+}
+.managed-line .inline-link {
+  margin-right: 10px;
+}
+.task-reason {
+  margin: 7px 0 0 49px;
+  white-space: pre-wrap;
+}
+@media (max-width: 1140px) {
+  .runtime-grid {
+    grid-template-columns: 1fr;
+  }
+  .batch-row {
+    gap: 12px;
+    padding: 15px;
+  }
+  .batch-numbers {
+    gap: 12px;
+  }
+}
+@media (max-width: 730px) {
+  .runtime-head,
+  .runtime-fields,
+  .managed-task,
+  .batch-content {
+    padding: 15px;
+  }
+  .runtime-fields {
+    gap: 13px;
+  }
+  .batch-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .batch-numbers > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .batch-row {
+    grid-template-columns: 1fr auto;
+    gap: 11px;
+  }
+  .batch-row > div:nth-child(2),
+  .batch-cost {
+    grid-column: 1/-1;
+  }
+  .batch-cost {
+    display: flex;
+    text-align: left;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .batch-row > svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .managed-line {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .managed-line .actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .managed-line .actions > button:last-child {
+    margin-left: auto;
+  }
+  .task-reason {
+    margin-left: 0;
+  }
+  .task-switch {
+    width: 100%;
+  }
+  .receipt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .receipt-row .status {
+    justify-self: start;
+  }
+  .runtime-head .row {
+    gap: 8px;
+  }
+  .budget-input {
+    gap: 6px;
+  }
+}
+@media (max-width: 440px) {
+  .runtime-fields {
+    grid-template-columns: 1fr;
+  }
+  .managed-line .tile {
+    display: none;
+  }
+  .runtime-head .row {
+    flex-wrap: wrap;
+  }
+}

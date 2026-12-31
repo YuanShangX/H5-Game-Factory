@@ -1,0 +1,80 @@
+.preview-toolbar {
+  gap: 8px;
+}
+.preview-toolbar button[aria-pressed="true"] {
+  color: #6143d7;
+  background: #efeafe;
+}
+.preview-toolbar select,
+.compare-head select {
+  font-size: 12px;
+  max-width: 210px;
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 7px;
+}
+.play-screen {
+  position: relative;
+  grid-template: 100% / minmax(0, 1fr);
+  container-type: size;
+}
+.play-screen.compare {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background-color: #cecfda;
+}
+.compare-head {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.game-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+  /* A collapsed window must not give a running canvas a zero-sized viewport. */
+  min-width: 1px;
+  min-height: 1px;
+}
+.game-frame.phone {
+  max-width: min(390px, 46.2cqh);
+  max-height: 844px;
+  box-shadow: 0 4px 22px #261f5018;
+}
+.code-diff {
+  position: absolute;
+  inset: 0;
+  background: white;
+  overflow: auto;
+  padding: 16px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.code-diff p,
+.code-diff details {
+  margin: 7px 0;
+}
+.code-diff pre {
+  background: #151c32;
+  color: #d2e5fc;
+  padding: 14px;
+  border-radius: 8px;
+  overflow: auto;
+  white-space: pre;
+}
+@media (max-width: 850px) {
+  .studio-grid .preview:has(.game-frame) {
+    height: clamp(550px, 82dvh, 980px);
+  }
+  .studio-grid .preview:has(.compare) {
+    height: 1100px;
+  }
+  .play-screen.compare {
+    grid-template: repeat(2, minmax(0, 1fr)) / 100%;
+  }
+}

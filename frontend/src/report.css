@@ -1,0 +1,136 @@
+.report-view {
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  padding-bottom: 20px;
+}
+.report-view select {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+.spatial figure {
+  margin: 10px 0;
+}
+.spatial img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.spatial .inline-link {
+  margin-right: 12px;
+}
+.spatial figcaption {
+  margin: 4px 0;
+  font-weight: 550;
+}
+.report-view summary {
+  cursor: pointer;
+  font-weight: 550;
+  padding: 6px 0;
+}
+.report-view .success {
+  color: #157954;
+}
+.report-view .failure {
+  color: #b43431;
+}
+.report-view code {
+  display: block;
+  margin: 5px 0;
+  font-size: 11px;
+}
+.test-case {
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.test-case summary span {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.trace-frame {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  margin: 9px auto;
+}
+.trace-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.trace-frame svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.trace-controls {
+  margin: 9px 0;
+  padding: 10px;
+  background: #f5f4fa;
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.trace-controls select {
+  background: white;
+}
+.trace-controls input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+.trace-controls output {
+  color: #4633ab;
+  font-weight: 550;
+}
+.trace-hint {
+  font-size: 12px;
+  color: #525970;
+}
+.test-case p {
+  margin: 5px 0;
+}
+.test-case .measure {
+  padding: 3px 6px;
+  background: #f1f4f9;
+  font-size: 12px;
+}
+.test-case .inline-link {
+  margin-top: 5px;
+}
+.report-note {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #834804;
+  background: #fff5de;
+}
+.case-filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+.case-filters label {
+  white-space: nowrap;
+  cursor: pointer;
+}
+.case-filters select {
+  min-width: 0;
+  flex: 1;
+}
+.case-filters input {
+  vertical-align: middle;
+}
